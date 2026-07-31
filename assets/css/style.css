@@ -136,6 +136,29 @@ body {
   font-weight: 700;
 }
 
+.feedback.correct {
+  color: var(--success);
+}
+
+.feedback.incorrect {
+  color: #dc2626;
+}
+
+.option.correct {
+  border-color: var(--success);
+  background: #f0fdf4;
+}
+
+.option.incorrect {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+.option.correct span,
+.option.incorrect span {
+  font-weight: 700;
+}
+
 .button-row {
   display: flex;
   gap: 12px;

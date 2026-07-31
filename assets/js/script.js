@@ -318,15 +318,28 @@ const restartButton = document.getElementById("restart-button");
 function renderQuestion() {
   const question = perguntas[state.currentIndex];
   const progress = ((state.currentIndex + 1) / perguntas.length) * 100;
+  const answeredIndex = state.answers[state.currentIndex];
+  const hasAnswered = typeof answeredIndex === "number";
 
   questionArea.innerHTML = `
     <h2>${question.id}. ${question.texto}</h2>
     <div class="options">
       ${question.alternativas
         .map((alternativa, index) => {
-          const checked = state.answers[state.currentIndex] === index ? "checked" : "";
+          let optionClass = "";
+
+          if (hasAnswered) {
+            if (index === question.respostaCorreta) {
+              optionClass = "correct";
+            } else if (index === answeredIndex) {
+              optionClass = "incorrect";
+            }
+          }
+
+          const checked = answeredIndex === index ? "checked" : "";
+
           return `
-            <label class="option">
+            <label class="option ${optionClass}">
               <input type="radio" name="answer" value="${index}" ${checked} />
               <span>${alternativa}</span>
             </label>
@@ -336,17 +349,44 @@ function renderQuestion() {
     </div>
   `;
 
+  questionArea.querySelectorAll('input[name="answer"]').forEach((input) => {
+    input.addEventListener("change", () => {
+      state.answers[state.currentIndex] = Number(input.value);
+      renderQuestion();
+    });
+  });
+
   progressLabel.textContent = `Pergunta ${state.currentIndex + 1} de ${perguntas.length}`;
   progressPercent.textContent = `${Math.round(progress)}%`;
   progressFill.style.width = `${progress}%`;
-  feedback.textContent = "";
+
+  if (hasAnswered) {
+    feedback.className = "feedback";
+    feedback.textContent = answeredIndex === question.respostaCorreta
+      ? "Correta!"
+      : `Incorreta. A resposta correta é: ${question.alternativas[question.respostaCorreta]}`;
+
+    if (answeredIndex === question.respostaCorreta) {
+      feedback.classList.add("correct");
+    } else {
+      feedback.classList.add("incorrect");
+    }
+  } else {
+    feedback.className = "feedback";
+    feedback.textContent = "";
+  }
+
   nextButton.textContent = state.currentIndex === perguntas.length - 1 ? "Ver resultado" : "Próxima";
   state.completed = false;
 }
 
 function getSelectedAnswer() {
   const checkedInput = document.querySelector('input[name="answer"]:checked');
-  return checkedInput ? Number(checkedInput.value) : null;
+  if (checkedInput) {
+    return Number(checkedInput.value);
+  }
+
+  return typeof state.answers[state.currentIndex] === "number" ? state.answers[state.currentIndex] : null;
 }
 
 function showResult() {
@@ -368,6 +408,7 @@ function showResult() {
   progressLabel.textContent = "Quiz concluído";
   progressPercent.textContent = "100%";
   progressFill.style.width = "100%";
+  feedback.className = "feedback";
   feedback.textContent = "";
   nextButton.textContent = "Reiniciar";
   state.completed = true;
