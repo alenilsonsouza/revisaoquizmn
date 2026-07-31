@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz de Revisão - Montagem e Manutenção</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <main class="quiz-shell">
+      <header class="quiz-header">
+        <p class="eyebrow">Revisão prática</p>
+        <h1>Quiz de Montagem e Manutenção de Computadores</h1>
+        <p>Responda as 50 questões e confira sua nota final em uma escala de 0 a 10.</p>
+      </header>
+
+      <section class="quiz-card" aria-live="polite">
+        <div class="progress-block">
+          <div class="progress-meta">
+            <span id="progress-label">Pergunta 1 de 50</span>
+            <span id="progress-percent">2%</span>
+          </div>
+          <div class="progress-bar" aria-hidden="true">
+            <div id="progress-fill"></div>
+          </div>
+        </div>
+
+        <form id="quiz-form">
+          <div id="question-area"></div>
+
+          <div class="actions">
+            <p id="feedback" class="feedback" role="status"></p>
+            <div class="button-row">
+              <button type="button" id="next-button">Próxima</button>
+              <button type="button" id="restart-button" class="secondary">Reiniciar quiz</button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>
